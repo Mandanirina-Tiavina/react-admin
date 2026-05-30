@@ -1,0 +1,40 @@
+import { List, SearchInput, SelectInput, TextField, Datagrid, NumberField, BooleanField, DeleteButton, EditButton } from "react-admin";
+
+const employeeFilter = [
+    <SearchInput source="q" alwaysOn />,
+    <SelectInput
+        source="departement"
+        alwaysOn
+        choices={[
+            { id: "Informatique", name: "Informatique" },
+            { id: "Marketing", name: "Marketing" },
+            { id: "RH", name: "RH" },
+            { id: "Finance", name: "Finance" }
+
+        ]} />
+]
+
+export const EmployeeList = () => (
+    <List
+        filters={employeeFilter}
+        perPage={2}
+    >
+        <Datagrid  rowClick="show">
+            <TextField source="prenom" />
+            <TextField source="nom" />
+            <TextField source="email" />
+            <TextField source="departement" />
+            <NumberField
+                source="salaire"
+                options={{
+                    style: "currency",
+                    currency: "EUR"
+                }}
+            />
+            <BooleanField source="actif" />
+            <EditButton />
+            <DeleteButton />
+
+        </Datagrid>
+    </List>
+);

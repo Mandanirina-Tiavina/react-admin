@@ -1,0 +1,49 @@
+{
+  "employees": [
+    {
+      "id": 1,
+      "prenom": "Alice",
+      "nom": "Martin",
+      "email": "alice@company.com ",
+      "departement": "Informatique",
+      "salaire": 3000,
+      "actif": true
+    },
+    {
+      "id": 2,
+      "prenom": "Bob",
+      "nom": "Dupont",
+      "email": "bob@company.com ",
+      "departement": "Marketing",
+      "salaire": 2500,
+      "actif": true
+    },
+    {
+      "id": 3,
+      "prenom": "Clara",
+      "nom": "Nguyen",
+      "email": "clara@company.com ",
+      "departement": "RH",
+      "salaire": 2600,
+      "actif": false
+    },
+    {
+      "actif": true,
+      "prenom": "Manda",
+      "nom": "Solontiana",
+      "email": "solontianamandanirina@gmail.com",
+      "departement": "Informatique",
+      "salaire": 2000,
+      "id": 4
+    },
+    {
+      "actif": true,
+      "prenom": "Tiavina",
+      "nom": "Solontiana",
+      "email": "tiavinasolontiana@gmail.com",
+      "departement": "Finance",
+      "salaire": 3000,
+      "id": 5
+    }
+  ]
+}
