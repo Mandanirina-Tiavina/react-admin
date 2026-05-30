@@ -45,5 +45,29 @@
       "salaire": 3000,
       "id": 5
     }
+  ],
+  "interns": [
+    {
+      "id": 1,
+      "prenom": "Alice",
+      "nom": "Martin",
+      "email": "alice@company.com ",
+      "departement": "Informatique",
+      "salaire": 0,
+      "actif": true,
+      "employeeId": 5,
+      "remunere": false
+    },
+    {
+      "remunere": false,
+      "id": 2,
+      "prenom": "fe",
+      "nom": "efaf",
+      "email": "efa@gmail.com",
+      "departement": "RH",
+      "salaire": 0,
+      "actif": false,
+      "employeeId": 4
+    }
   ]
 }

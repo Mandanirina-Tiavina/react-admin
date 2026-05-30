@@ -1,11 +1,11 @@
-import { BooleanInput, Create, NumberInput, SelectInput, SimpleForm, TextInput } from "react-admin";
+import { BooleanInput, Create, email, NumberInput, required, SelectInput, SimpleForm, TextInput } from "react-admin";
 
 export const EmployeeCreate = () => (
-    <Create>
+    <Create redirect="list">
         <SimpleForm>
             <TextInput source="prenom" required />
             <TextInput source="nom" required />
-            <TextInput source="email" required />
+            <TextInput source="email" validate={(required(), email())} />
             <SelectInput source="departement" required
                 choices={[
                     { id: "Informatique", name: "Informatique" },
