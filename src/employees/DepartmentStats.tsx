@@ -4,7 +4,8 @@ import { Card, CardContent, Typography } from '@mui/material';
 export const DepartmentStats = () => {
     const employee = useRecordContext();
     const departement = employee?.departement;
-    const { data, isPending } = useGetList("employees", {
+    const { total, isPending } = useGetList("employees", {
+        pagination: { page: 1, perPage: 1 },
         filter: { departement, actif: true },
     }, {
         enabled: !!departement,
@@ -14,7 +15,7 @@ export const DepartmentStats = () => {
     if (!departement) return null;
     if (isPending) return <p>Chargement...</p>;
 
-    const count = data ? data.length - (employee.actif ? 1 : 0) : 0;
+    const count = total ? total - (employee.actif ? 1 : 0) : 0;
 
     return (
         <Card>
