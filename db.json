@@ -28,7 +28,7 @@
       "actif": false
     },
     {
-      "actif": false,
+      "actif": true,
       "prenom": "Manda",
       "nom": "Solontiana",
       "email": "solontianamandanirina@gmail.com",
@@ -37,7 +37,7 @@
       "id": 4
     },
     {
-      "actif": false,
+      "actif": true,
       "prenom": "Tiavina",
       "nom": "Solontiana",
       "email": "tiavinasolontiana@gmail.com",
