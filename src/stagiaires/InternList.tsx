@@ -16,11 +16,12 @@ const employeeFilter = [
 
 export const InternList = () => (
     <List filters={employeeFilter}>
-        <Datagrid>
+        <Datagrid rowClick="show">
             <TextField source='prenom' />
             <TextField source='nom' />
             <EmailField source='email' />
             <TextField source='departement' />
+            <BooleanField source="remunere"/>
             <NumberField source='salaire' options={{ style: "currency", currency: "EUR" }} />
             <BooleanField source='actif' />
             <ReferenceField source="employeeId" reference="employees">

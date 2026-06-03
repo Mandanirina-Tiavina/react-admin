@@ -1,22 +1,10 @@
 import { NumberInput } from 'react-admin';
-import { useFormContext, useWatch } from 'react-hook-form';
-import { useEffect } from "react";
+import { useWatch } from 'react-hook-form';
 
 export const SalaryInput = () => {
-    const remunere = useWatch({
-        name: "remunere",
-        defaultValue: false,
-    });
-
-    const { setValue } = useFormContext();
-
-    useEffect(() => {
-        if (!remunere) {
-            setValue("salaire", 0);
-        }
-    }, [remunere, setValue]);
+    const remunere = useWatch({ name: "remunere", defaultValue: false });
 
     return remunere ? (
-        <NumberInput source="salaire" />
+        <NumberInput source="salaire" min={1000} />
     ) : null;
 };

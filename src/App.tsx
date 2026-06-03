@@ -1,4 +1,4 @@
-import { Admin , EditGuesser, Resource, } from "react-admin";
+import { Admin , Resource, } from "react-admin";
 import { Layout } from "./Layout";
 import jsonServerProvider from "ra-data-json-server";
 import { EmployeeList } from "./emloyees/EmployeeList";
@@ -8,6 +8,7 @@ import { EmppoyeeShow } from "./emloyees/EmployeeShow";
 import { InternCreate } from "./stagiaires/InternCreate";
 import { InternList } from "./stagiaires/InternList";
 import { InternEdit } from "./stagiaires/InternEdit";
+import { InternShow } from "./stagiaires/InternShow";
 
 
 const dataProvider = jsonServerProvider("http://localhost:3002")
@@ -15,5 +16,5 @@ const dataProvider = jsonServerProvider("http://localhost:3002")
 export const App = () =>
     <Admin layout={Layout} dataProvider={dataProvider}>
         <Resource name="employees" list= {EmployeeList} create={EmployeeCreate} edit={EmployeeEdit} show={EmppoyeeShow}/>
-        <Resource name="interns" list={InternList} create={InternCreate} edit={InternEdit}/>
+        <Resource name="interns" list={InternList} create={InternCreate} edit={InternEdit} show={InternShow}/>
     </Admin>;
