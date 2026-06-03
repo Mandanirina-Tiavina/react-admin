@@ -1,4 +1,5 @@
 import { List, SearchInput, SelectInput, TextField, Datagrid, NumberField, BooleanField, DeleteButton, EditButton } from "react-admin";
+import { QuickStatusToggle } from "./QuickStatusToggle";
 
 const employeeFilter = [
     <SearchInput source="q" alwaysOn />,
@@ -32,6 +33,7 @@ export const EmployeeList = () => (
                 }}
             />
             <BooleanField source="actif" />
+            <QuickStatusToggle />
             <EditButton />
             <DeleteButton />
 
