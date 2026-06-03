@@ -1,34 +1,51 @@
-import { BooleanField, Datagrid, DeleteButton, EditButton, EmailField, List, NumberField, ReferenceField, SearchInput, SelectInput, TextField } from 'react-admin';
+import { useMemo, useState } from 'react';
+import { BooleanField, Datagrid, DeleteButton, EditButton, EmailField, FunctionField, ListContextProvider, NumberField, ReferenceField, TextField, useGetList, useList } from 'react-admin';
 
-const employeeFilter = [
-    <SearchInput source="q" alwaysOn />,
-    <SelectInput
-        source="departement"
-        alwaysOn
-        choices={[
-            { id: "Informatique", name: "Informatique" },
-            { id: "Marketing", name: "Marketing" },
-            { id: "RH", name: "RH" },
-            { id: "Finance", name: "Finance" }
+export const InternList = () => {
+    const [departement, setDepartement] = useState('');
+    const [remunere, setRemunere] = useState('');
 
-        ]} />
-]
+    const filter = useMemo(() => ({
+        ...(departement ? { departement } : {}),
+        ...(remunere !== '' ? { remunere: remunere === 'true' } : {}),
+    }), [departement, remunere]);
 
-export const InternList = () => (
-    <List filters={employeeFilter}>
-        <Datagrid rowClick="show">
-            <TextField source='prenom' />
-            <TextField source='nom' />
-            <EmailField source='email' />
-            <TextField source='departement' />
-            <BooleanField source="remunere"/>
-            <NumberField source='salaire' options={{ style: "currency", currency: "EUR" }} />
-            <BooleanField source='actif' />
-            <ReferenceField source="employeeId" reference="employees">
-                <TextField source="prenom" label="Encadreur" />
-            </ReferenceField>
-            <EditButton />
-            <DeleteButton />
-        </Datagrid>
-    </List>
-);
+    const { data, isPending } = useGetList("interns", { filter })
+    const listContext = useList({ data, isPending })
+
+    if (!data && isPending) return <p>Chargement...</p>
+    return (
+        <>
+            <div style={{ display: 'flex', gap: 20, padding: 16 }}>
+                <select value={departement} onChange={e => setDepartement(e.target.value)} style={{ border: 0, padding: 10 }}>
+                    <option value="">Tous les départements</option>
+                    <option value="Informatique">Informatique</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="RH">RH</option>
+                    <option value="Finance">Finance</option>
+                </select>
+                <select value={remunere} onChange={e => setRemunere(e.target.value)} style={{ border: 0, padding: 10 }}>
+                    <option value="">Tous</option>
+                    <option value="true">Rémunéré</option>
+                    <option value="false">Non rémunéré</option>
+                </select>
+            </div>
+            <ListContextProvider value={listContext}>
+                <Datagrid rowClick="show">
+                    <TextField source="prenom" />
+                    <TextField source="nom" />
+                    <EmailField source="email" />
+                    <TextField source="departement" />
+                    <BooleanField source="remunere" />
+                    <NumberField source="salaire" options={{ style: "currency", currency: "EUR" }} />
+                    <BooleanField source="actif" />
+                    <ReferenceField source="employeeId" reference="employees">
+                        <FunctionField render={record => `${record.prenom} ${record.nom}`} label="Encadreur" />
+                    </ReferenceField>
+                    <EditButton />
+                    <DeleteButton />
+                </Datagrid>
+            </ListContextProvider>
+        </>
+    )
+};
