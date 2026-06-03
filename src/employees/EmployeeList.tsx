@@ -1,4 +1,4 @@
-import { List, SearchInput, SelectInput, TextField, Datagrid, NumberField, BooleanField, DeleteButton, EditButton } from "react-admin";
+import { List, SearchInput, SelectInput, TextField, Datagrid, NumberField, BooleanField, DeleteButton, EditButton, EmailField } from "react-admin";
 import { QuickStatusToggle } from "./QuickStatusToggle";
 
 const employeeFilter = [
@@ -23,7 +23,7 @@ export const EmployeeList = () => (
         <Datagrid  rowClick="show">
             <TextField source="prenom" />
             <TextField source="nom" />
-            <TextField source="email" />
+            <EmailField source="email" />
             <TextField source="departement" />
             <NumberField
                 source="salaire"

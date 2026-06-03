@@ -1,9 +1,7 @@
 import { useEffect, useMemo } from 'react';
-import { BooleanInput, Edit, email, ReferenceInput, SelectInput, SimpleForm, TextInput, useGetList, useUpdate } from 'react-admin';
+import { BooleanInput, Edit, email, ReferenceInput, SelectInput, SimpleForm, TextInput, useGetList } from 'react-admin';
 import { useFormContext } from 'react-hook-form';
 import { SalaryInput } from "./SalaryInput";
-import { useNavigate, useParams } from "react-router";
-import { Intern } from "./types/InternType";
 import { InternTitle } from './InternTitle';
 
 const EmployeeDepartmentAutoFill = () => {
@@ -42,39 +40,24 @@ const EmployeeFilteredReferenceInput = () => {
     );
 };
 
-export const InternEdit = () => {
-    const { id } = useParams();
-    const [update] = useUpdate();
-    const navigate = useNavigate();
-    const handleSubmit = (data: Partial<Intern>) => {
-        update("interns", {
-            id,
-            data: {
-                ...data,
-                salaire: data.remunere ? data.salaire : 0
-            }
-        }, { onSuccess: () => { navigate("/interns") } })
-    }
-
-    return (
-        <Edit title={<InternTitle/>} redirect="list">
-            <SimpleForm onSubmit={handleSubmit}>
-                <EmployeeDepartmentAutoFill />
-                <TextInput source="prenom" required />
-                <TextInput source="nom" required />
-                <TextInput source="email" required validate={email()} />
-                <SelectInput source="departement" required
-                    choices={[
-                        { id: "Informatique", name: "Informatique" },
-                        { id: "Marketing", name: "Marketing" },
-                        { id: "RH", name: "RH" },
-                        { id: "Finance", name: "Finance" }
-                    ]} />
-                <BooleanInput source="remunere" />
-                <SalaryInput />
-                <BooleanInput source="actif" />
-                <EmployeeFilteredReferenceInput />
-            </SimpleForm>
-        </Edit>
-    );
-};
+export const InternEdit = () => (
+    <Edit title={<InternTitle />} redirect="list" transform={data => ({ ...data, salaire: data.remunere ? data.salaire : 0 })}>
+        <SimpleForm>
+            <EmployeeDepartmentAutoFill />
+            <TextInput source="prenom" required />
+            <TextInput source="nom" required />
+            <TextInput source="email" required validate={email()} />
+            <SelectInput source="departement" required
+                choices={[
+                    { id: "Informatique", name: "Informatique" },
+                    { id: "Marketing", name: "Marketing" },
+                    { id: "RH", name: "RH" },
+                    { id: "Finance", name: "Finance" }
+                ]} />
+            <BooleanInput source="remunere" />
+            <SalaryInput />
+            <BooleanInput source="actif" />
+            <EmployeeFilteredReferenceInput />
+        </SimpleForm>
+    </Edit>
+);

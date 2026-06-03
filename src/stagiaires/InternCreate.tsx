@@ -1,9 +1,7 @@
 import { useEffect, useMemo } from 'react';
-import { BooleanInput, email, ReferenceInput, SelectInput, SimpleForm, TextInput, useCreate, useGetList } from "react-admin";
+import { BooleanInput, Create, email, ReferenceInput, SelectInput, SimpleForm, TextInput, useGetList } from "react-admin";
 import { useFormContext } from 'react-hook-form';
 import { SalaryInput } from "./SalaryInput";
-import { useNavigate } from "react-router";
-import { Intern } from "./types/InternType";
 
 const EmployeeDepartmentAutoFill = () => {
     const { setValue, watch } = useFormContext();
@@ -41,20 +39,9 @@ const EmployeeFilteredReferenceInput = () => {
     );
 };
 
-export const InternCreate = () => {
-    const [create] = useCreate();
-    const navigate = useNavigate();
-    const handleSubmit = (data: Partial<Intern>) => {
-        create("interns", {
-            data: {
-                ...data,
-                salaire: data.remunere ? data.salaire : 0
-            }
-        }, { onSuccess: () => { navigate("/interns") } })
-    }
-
-    return (
-        <SimpleForm onSubmit={handleSubmit}>
+export const InternCreate = () => (
+    <Create redirect="list" transform={data => ({ ...data, salaire: data.remunere ? data.salaire : 0 })}>
+        <SimpleForm>
             <EmployeeDepartmentAutoFill />
             <TextInput source="prenom" required />
             <TextInput source="nom" required />
@@ -71,5 +58,5 @@ export const InternCreate = () => {
             <BooleanInput source="actif" />
             <EmployeeFilteredReferenceInput />
         </SimpleForm>
-    )
-}
+    </Create>
+);
