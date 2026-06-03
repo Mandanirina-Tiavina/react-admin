@@ -25,10 +25,10 @@
       "email": "clara@company.com ",
       "departement": "RH",
       "salaire": 2600,
-      "actif": true
+      "actif": false
     },
     {
-      "actif": true,
+      "actif": false,
       "prenom": "Manda",
       "nom": "Solontiana",
       "email": "solontianamandanirina@gmail.com",
@@ -37,7 +37,7 @@
       "id": 4
     },
     {
-      "actif": true,
+      "actif": false,
       "prenom": "Tiavina",
       "nom": "Solontiana",
       "email": "tiavinasolontiana@gmail.com",
@@ -101,6 +101,17 @@
       "employeeId": 2,
       "salaire": 0,
       "id": 5
+    },
+    {
+      "prenom": "Titi",
+      "nom": "Manda",
+      "employeeId": 3,
+      "email": "",
+      "departement": "",
+      "salaire": 0,
+      "actif": true,
+      "remunere": false,
+      "id": 6
     }
   ]
 }

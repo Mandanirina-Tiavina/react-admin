@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { BooleanField, CreateButton, Datagrid, DeleteButton, EditButton, EmailField, FunctionField, ListContextProvider, NumberField, ReferenceField, TextField, useGetList, useList } from 'react-admin';
+import { QuickInternCreate } from './QuickInternCreate';
 
 export const InternList = () => {
     const [departement, setDepartement] = useState('');
@@ -32,7 +33,10 @@ export const InternList = () => {
                         <option value="false">Non rémunéré</option>
                     </select>
                 </div>
-                <CreateButton />
+                <div style={{display: 'flex', gap: 10}}>
+                    <CreateButton />
+                    <QuickInternCreate />
+                </div>
             </div>
 
             <ListContextProvider value={listContext}>
