@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { BooleanField, Datagrid, DeleteButton, EditButton, EmailField, FunctionField, ListContextProvider, NumberField, ReferenceField, TextField, useGetList, useList } from 'react-admin';
+import { BooleanField, CreateButton, Datagrid, DeleteButton, EditButton, EmailField, FunctionField, ListContextProvider, NumberField, ReferenceField, TextField, useGetList, useList } from 'react-admin';
 
 export const InternList = () => {
     const [departement, setDepartement] = useState('');
@@ -16,20 +16,25 @@ export const InternList = () => {
     if (!data && isPending) return <p>Chargement...</p>
     return (
         <>
-            <div style={{ display: 'flex', gap: 20, padding: 16 }}>
-                <select value={departement} onChange={e => setDepartement(e.target.value)} style={{ border: 0, padding: 10 }}>
-                    <option value="">Tous les départements</option>
-                    <option value="Informatique">Informatique</option>
-                    <option value="Marketing">Marketing</option>
-                    <option value="RH">RH</option>
-                    <option value="Finance">Finance</option>
-                </select>
-                <select value={remunere} onChange={e => setRemunere(e.target.value)} style={{ border: 0, padding: 10 }}>
-                    <option value="">Tous</option>
-                    <option value="true">Rémunéré</option>
-                    <option value="false">Non rémunéré</option>
-                </select>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <div style={{ display: 'flex', gap: 20, padding: 16, alignItems: 'center' }}>
+
+                    <select value={departement} onChange={e => setDepartement(e.target.value)} style={{ border: 0, padding: 10 }}>
+                        <option value="">Tous les départements</option>
+                        <option value="Informatique">Informatique</option>
+                        <option value="Marketing">Marketing</option>
+                        <option value="RH">RH</option>
+                        <option value="Finance">Finance</option>
+                    </select>
+                    <select value={remunere} onChange={e => setRemunere(e.target.value)} style={{ border: 0, padding: 10 }}>
+                        <option value="">Tous</option>
+                        <option value="true">Rémunéré</option>
+                        <option value="false">Non rémunéré</option>
+                    </select>
+                </div>
+                <CreateButton />
             </div>
+
             <ListContextProvider value={listContext}>
                 <Datagrid rowClick="show">
                     <TextField source="prenom" />
